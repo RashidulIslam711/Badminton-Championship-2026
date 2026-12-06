@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Badminton Championship 2026</title>
+<style>
+:root{--bg:#f3f6f4;--card:#fff;--tx:#14211b;--mu:#5c6b63;--line:#c9d6ce;--pri:#0b7a4b;--acc:#f2b800;--live:#e5302a;--win:#e6f6ec;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1612;--card:#17231d;--tx:#e8f1ec;--mu:#97a89f;--line:#2c3d34;--pri:#2fbf80;--win:#173a27}}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:linear-gradient(135deg,#075c38,#0b7a4b 60%,#17a06a);color:#fff;padding:18px 14px 10px}
+header h1{margin:0;font-size:22px}header p{margin:2px 0 0;opacity:.9;font-size:13px}
+nav{display:flex;overflow-x:auto;gap:2px;background:#075c38;position:sticky;top:0;z-index:5;padding:0 6px}
+nav button{background:none;border:0;color:#d5efe2;padding:11px 12px;font:600 12px system-ui;white-space:nowrap;cursor:pointer;border-bottom:3px solid transparent}
+nav button.on{color:#fff;border-color:var(--acc)}
+main{max-width:1000px;margin:auto;padding:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+h2{font-size:18px;margin:6px 0 10px}h3{font-size:14px;margin:12px 0 6px;color:var(--mu);text-transform:uppercase;letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}.kpi b{display:block;font-size:26px;color:var(--pri)}.kpi span{font-size:12px;color:var(--mu)}
+.bar{height:12px;background:var(--line);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pri),var(--acc))}
+.m{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px}
+.m.live{border-color:var(--live);box-shadow:0 0 0 2px #e5302a33}
+.mh{display:flex;justify-content:space-between;font-size:12px;color:var(--mu);margin-bottom:6px;gap:6px;flex-wrap:wrap}
+.tr{display:flex;align-items:center;justify-content:space-between;padding:6px 8px;border-radius:8px;gap:8px}
+.tr.w{background:var(--win);font-weight:700}.tr small{display:block;color:var(--mu);font-weight:400}
+.sc{display:flex;gap:6px;align-items:center}.sc span{min-width:26px;text-align:center;font-size:15px;color:var(--mu)}.sc b{font-size:30px;min-width:40px;text-align:right}
+.tag{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:700;background:var(--line);color:var(--tx)}
+.tag.live{background:var(--live);color:#fff;animation:p 1.2s infinite}.tag.done{background:var(--pri);color:#fff}.tag.champ{background:var(--acc);color:#222}.tag.out{opacity:.6}
+@keyframes p{50%{opacity:.55}}
+input,select,button.b{font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--tx);max-width:100%}
+button.b{background:var(--pri);color:#fff;border:0;font-weight:700;cursor:pointer;margin:2px}button.b.g{background:var(--line);color:var(--tx)}button.b.r{background:var(--live)}
+.pm{display:flex;gap:4px;align-items:center}.pm button{width:44px;height:44px;font-size:22px;border-radius:10px;border:0;background:var(--pri);color:#fff;cursor:pointer}.pm button.m1{background:var(--line);color:var(--tx)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:center}th:first-child,td:first-child{text-align:left}
+.sx{overflow-x:auto}
+.br{display:flex;gap:26px;min-width:max-content;padding:6px}.bc{display:flex;flex-direction:column;justify-content:space-around;width:190px}.bc h4{text-align:center;margin:0 0 6px;font-size:12px;color:var(--mu)}
+.bm{position:relative;border:1px solid var(--line);background:var(--card);border-radius:8px;margin:6px 0;font-size:12px}.bm::after{content:"";position:absolute;right:-14px;top:50%;width:14px;border-top:2px solid var(--line)}.bc:last-child .bm::after{display:none}
+.bm div{padding:5px 7px;display:flex;justify-content:space-between;gap:4px;cursor:pointer}.bm div.w{background:var(--win);font-weight:700}.bm div.h{outline:2px solid var(--acc)}
+.modal{position:fixed;inset:0;background:#0009;display:flex;align-items:center;justify-content:center;z-index:20;padding:16px}.modal .card{max-width:380px}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 14px;border-radius:10px;z-index:30;max-width:90%}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:4px 0}
+.champ{text-align:center;background:linear-gradient(135deg,#f2b800,#ffe27a);color:#222;border-radius:12px;padding:16px;margin-bottom:10px}.champ b{font-size:24px;display:block}
+</style></head><body>
+<header><h1 id="ttl"></h1><p id="sub"></p></header>
+<nav id="nav"></nav><main id="app"></main><div id="ov"></div>
+<script>
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RN=['Round 1','Round 2','Quarter-Final','Semi-Final','Final'],OFF=[0,16,24,28,30],CNT=[16,8,4,2,1];
+const TABS=[['home','HOME'],['teams','TEAMS'],['fix','FIXTURES'],['live','LIVE SCORES'],['stats','POINTS & STATS'],['br','BRACKET'],['res','RESULTS'],['adm','ADMIN']];
+let S,demo=true,v='home',adm=false,db=null,ref=null,cf=null,hl=null,q='',tk=null,dl=null;
+const N1='Arjun Bilal Chen Dev Emil Faisal Gita Hana Imran Jun Kavi Leo Mira Nadia Omar Priya Quin Raj Sana Tariq Uma Vik Wen Xavi Yara Zain Amit Bela Carl Dina Eli Farah'.split(' ');
+const N2='Ravi Sara Tom Uzma Vera Will Xena Yusuf Zoe Aaron Bruno Cleo Dara Ethan Fiona Gus Hugo Iris Jack Kira Liam Maya Noor Omid Paul Rena Sam Tess Uri Vince Wade Yan'.split(' ');
+const TN='Smash Aces,Net Ninjas,Shuttle Storm,Drop Shots,Feather Force,Rally Kings,Court Crushers,Jump Smash,Birdie Bandits,Clear Cut,Drive Dynamos,Lift Legends,Flick Flyers,Power Pair,Swift Wings,Racket Rebels,Volley Vipers,Sky Hawks,Thunder Duo,Lightning Lobs,Gold Grips,Fast Feet,Hairpin Heroes,Cross Court,Blaze Birds,Net Kings,Iron Arms,Top Spin,Wing Warriors,Final Fury,Green Giants,Silver Smash'.split(',');
+function mkMatches(ids){const M=[];CNT.forEach((c,r)=>{for(let i=0;i<c;i++)M.push({id:OFF[r]+i,r,i,a:r?null:ids[2*i],b:r?null:ids[2*i+1],court:(i%4)+1,date:'',time:'',status:'up',g:[],w:null})});return M}
+function sample(){const teams=TN.map((n,i)=>({id:i+1,name:n,p1:N1[i],p2:N2[i]}));const M=mkMatches(teams.map(t=>t.id));M.forEach(m=>{if(m.r==0){m.date='2026-12-20';m.time=(9+Math.floor(m.i/4)*1)+':00'}});
+return{name:'Badminton Championship 2026',venue:'Central Sports Arena',date:'20 Dec 2026',rules:{best:3,pts:21,cap:30},teams,M,ann:[{t:Date.now(),x:'Welcome! Fixtures are published. Good luck to all 32 teams.'}],audit:[]}}
+const T=id=>S.teams.find(t=>t.id==id),M=id=>S.M[id],tn=id=>id?T(id).name:'TBD',pl=id=>id?T(id).p1+' & '+T(id).p2:'Awaiting winner';
+function gwin(g){const{pts,cap}=S.rules,a=g[0],b=g[1];if(a>=cap)return 0;if(b>=cap)return 1;if(Math.max(a,b)>=pts&&Math.abs(a-b)>=2)return a>b?0:1;return -1}
+const need=()=>Math.ceil(S.rules.best/2);
+function wins(m){const w=[0,0];m.g.forEach(g=>{const x=gwin(g);if(x>=0)w[x]++});return w}
+function dec(m){const w=wins(m),n=need();return w[0]>=n?0:w[1]>=n?1:-1}
+function cur(m){if(dec(m)>=0)return -1;for(let i=0;i<m.g.length;i++)if(gwin(m.g[i])<0)return i;return m.g.length<S.rules.best?m.g.length:-1}
+function norm(m){let w=[0,0],out=[];for(const g of m.g){out.push(g);const x=gwin(g);if(x>=0){w[x]++;if(w[x]>=need())break}}while(out.length>1&&out[out.length-1][0]+out[out.length-1][1]==0)out.pop();m.g=out}
+async function save(){demo=false;try{await ref.set({json:JSON.stringify(S)})}catch(e){toast('Could not save: '+(e.message||e.code))}}
+function log(x){S.audit.unshift({t:Date.now(),x});S.audit=S.audit.slice(0,300)}
+function toast(x){const d=document.createElement('div');d.className='toast';d.textContent=x;document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}
+const A={
+go(x){v=x;draw()},
+start(id){const m=M(id);if(!m.a||!m.b)return toast('Both teams are needed first.');m.status='live';if(!m.g.length)m.g=[[0,0]];log('Started match '+(id+1));save()},
+pt(id,s,d){const m=M(id);if(m.status!=='live')return;let gi;if(d>0){gi=cur(m);if(gi<0)return toast('Match decided. Tap Finish & confirm.');if(!m.g[gi])m.g[gi]=[0,0]}else{gi=-1;m.g.forEach((g,i)=>{if(g[s]>0)gi=i});if(gi<0)return}
+const g=m.g[gi];if(d>0&&gwin(g)>=0)return;g[s]=Math.max(0,g[s]+d);norm(m);if(m.g.length&&cur(m)>=0&&m.g.length<S.rules.best&&gwin(m.g[m.g.length-1])>=0&&dec(m)<0)m.g.push([0,0]);log('Match '+(id+1)+' score '+m.g.map(g=>g.join('-')).join(', ')+(d<0?' (correction)':''));save()},
+ask(id){cf=id;draw()},no(){cf=null;draw()},
+ok(){const m=M(cf),d=dec(m);cf=null;if(d<0)return draw();m.w=d?m.b:m.a;m.status='done';if(m.r<4){const n=M(OFF[m.r+1]+(m.i>>1));n[m.i%2?'b':'a']=m.w}const w=wins(m);S.ann.unshift({t:Date.now(),x:`Result: ${tn(m.w)} won ${RN[m.r]} match ${m.id+1} (${m.g.map(g=>g.join('-')).join(', ')})`+(m.r==4?' - CHAMPIONS!':'')});log('Confirmed match '+(m.id+1)+' winner '+tn(m.w));save()},
+reopen(id){const m=M(id);if(m.r<4){const n=M(OFF[m.r+1]+(m.i>>1));if(n.status!=='up'||n.g.length)return toast('Next match already started - cannot reopen.');n[m.i%2?'b':'a']=null}m.status='live';m.w=null;log('Reopened match '+(id+1)+' for correction');save()},
+f(id,k,val){M(id)[k]=val;save()},
+setR1(id,k,val){const m=M(id),o=m[k];m[k]=+val;const x=S.M.find(n=>n.r==0&&n.id!=id&&(n.a==+val||n.b==+val));if(x){if(x.a==+val)x.a=o;else x.b=o}save()},
+shuffle(){if(S.M.some(m=>m.status!=='up'))return toast('Cannot redraw after matches start.');const ids=S.teams.map(t=>t.id).sort(()=>Math.random()-.5);S.M.filter(m=>m.r==0).forEach(m=>{m.a=ids[2*m.i];m.b=ids[2*m.i+1]});log('Random draw');save()},
+tm(id,k,val){T(id)[k]=val;save()},
+info(k,val){S[k]=val;save()},
+rule(k,val){S.rules[k]=Math.max(1,+val||1);save()},
+post(){const e=document.getElementById('an');if(e.value.trim()){S.ann.unshift({t:Date.now(),x:e.value.trim()});e.value='';save()}},
+async exp(){const d=await claude.use('downloads');if(!d)return toast('Download unavailable here.');try{await d.save({filename:'tournament-backup.json',data:JSON.stringify(S,null,1)})}catch(e){}},
+hl(id){hl=hl==id?null:id;draw()},
+q(x){q=x;drawKeep()}
+};
+function stage(){for(let r=0;r<5;r++)if(S.M.slice(OFF[r],OFF[r]+CNT[r]).some(m=>m.status!=='done'))return RN[r];return 'Completed'}
+const done=()=>S.M.filter(m=>m.status==='done').length,champ=()=>M(30).w;
+function tstat(){const o={};S.teams.forEach(t=>o[t.id]={id:t.id,p:0,w:0,gw:0,gl:0,pf:0,pa:0,st:'Upcoming'});
+S.M.filter(m=>m.status==='done').forEach(m=>[[m.a,0],[m.b,1]].forEach(([id,s])=>{const x=o[id],w=wins(m);x.p++;x.gw+=w[s];x.gl+=w[1-s];m.g.forEach(g=>{x.pf+=g[s];x.pa+=g[1-s]});if(m.w==id){x.w++;x.st=m.r==4?'Champion':'Qualified'}else x.st='Eliminated'}));return o}
+const tag=s=>`<span class="tag ${s=='Champion'?'champ':s=='Eliminated'?'out':s=='Qualified'?'done':''}">${s}</span>`;
+function share(m){const t=`${RN[m.r]} Match ${m.id+1}: ${tn(m.a)} vs ${tn(m.b)} `+(m.g.length?m.g.map(g=>g.join('-')).join(', '):'')+(m.w?` - Winner: ${tn(m.w)}`:'');return 'https://wa.me/?text='+encodeURIComponent(S.name+'\n'+t)}
+function card(m,ctl){const sc=m.g.length?m.g:[],w=wins(m),live=m.status=='live',d=m.status=='done';
+const row=(id,s)=>{const win=d&&m.w==id&&id;return`<div class="tr ${win?'w':''}"><div>${E(tn(id))}${win?' 🏆':''}<small>${E(pl(id))}</small></div><div class="sc">${sc.map(g=>`<span>${g[s]}</span>`).join('')}<b>${w[s]}</b></div></div>`};
+return`<div class="m ${live?'live':''}"><div class="mh"><span>${RN[m.r]} · Match ${m.id+1}</span><span>${E(m.date||'Date TBA')} ${E(m.time)} · Court ${m.court||'-'}</span><span>${live?'<span class="tag live">LIVE</span>':d?'<span class="tag done">Completed</span>':'<span class="tag">Upcoming</span>'}</span></div>${row(m.a,0)}${row(m.b,1)}${live&&m.g.length?`<div class="mh" style="margin:6px 0 0">Current game: ${Math.min(cur(m)<0?m.g.length:cur(m)+1,S.rules.best)}</div>`:''}<div class="row"><a href="${share(m)}" target="_blank" rel="noopener" class="tag">Share on WhatsApp</a></div>${ctl||''}</div>`}
+function ctl(m){if(!adm)return'';const l=m.status=='live',d=dec(m);let h='<div class="card" style="margin:6px 0 0">';
+if(m.status=='up')h+=`<button class="b" onclick="A.start(${m.id})">▶ Start match</button><div class="row"><input type="date" value="${E(m.date)}" onchange="A.f(${m.id},'date',this.value)"><input type="time" value="${E(m.time)}" onchange="A.f(${m.id},'time',this.value)"><input type="number" min="1" style="width:80px" value="${m.court||''}" placeholder="Court" onchange="A.f(${m.id},'court',this.value)"></div>`+(m.r==0&&S.M.every(x=>x.status=='up')?`<div class="row"><select onchange="A.setR1(${m.id},'a',this.value)">${S.teams.map(t=>`<option value="${t.id}" ${t.id==m.a?'selected':''}>${E(t.name)}</option>`).join('')}</select><select onchange="A.setR1(${m.id},'b',this.value)">${S.teams.map(t=>`<option value="${t.id}" ${t.id==m.b?'selected':''}>${E(t.name)}</option>`).join('')}</select></div>`:'');
+if(l){h+=[0,1].map(s=>`<div class="row" style="justify-content:space-between"><b>${E(tn(s?m.b:m.a))}</b><div class="pm"><button class="m1" onclick="A.pt(${m.id},${s},-1)">−</button><button onclick="A.pt(${m.id},${s},1)">+</button></div></div>`).join('')+(d>=0?`<button class="b r" onclick="A.ask(${m.id})">✔ Finish &amp; confirm winner</button>`:'')}
+if(m.status=='done')h+=`<button class="b g" onclick="A.reopen(${m.id})">Reopen to correct score</button>`;return h+'</div>'}
+const V={
+home(){const p=Math.round(done()/31*100),up=S.M.filter(m=>m.status!=='done'&&m.a&&m.b).slice(0,3),lt=S.M.filter(m=>m.status=='done').sort((a,b)=>b.id-a.id).slice(0,3);
+return(champ()?`<div class="champ">🏆 CHAMPIONS<b>${E(tn(champ()))}</b>${E(pl(champ()))}</div>`:'')+`<div class="grid"><div class="kpi"><b>32</b><span>Teams</span></div><div class="kpi"><b>64</b><span>Players</span></div><div class="kpi"><b>${done()}</b><span>Matches completed</span></div><div class="kpi"><b>${31-done()}</b><span>Matches remaining</span></div><div class="kpi"><b>${stage()}</b><span>Current stage</span></div></div>
+<div class="card" style="margin-top:10px"><b>Tournament progress: ${p}%</b><div class="bar" style="margin:6px 0"><i style="width:${p}%"></i></div><small>32 Teams → R1 → R2 → QF → SF → Final → Champion · ${E(S.venue)} · ${E(S.date)}</small></div>
+${live()}<h3>Upcoming matches</h3>${up.map(m=>card(m)).join('')||'<div class="card">No upcoming matches.</div>'}<h3>Latest results</h3>${lt.map(m=>card(m)).join('')||'<div class="card">No results yet.</div>'}<h3>Announcements</h3>${S.ann.slice(0,6).map(a=>`<div class="card"><small>${new Date(a.t).toLocaleString()}</small><br>${E(a.x)}</div>`).join('')}`},
+teams(){const st=tstat(),k=q.toLowerCase();return`<h2>Team Directory</h2><input id="q" placeholder="Search team or player" value="${E(q)}" oninput="A.q(this.value)" style="width:100%;margin-bottom:8px"><div id="tl">${tl(st,k)}</div>`},
+fix(){return`<h2>Fixtures</h2><div class="row"><a class="tag" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(S.name+' fixtures: '+S.M.filter(m=>m.a&&m.b&&m.status!='done').slice(0,8).map(m=>`${tn(m.a)} vs ${tn(m.b)} ${m.time||''} Ct${m.court}`).join('\n'))}">Share fixtures on WhatsApp</a></div>`+RN.map((n,r)=>`<h3>${n}</h3>`+S.M.slice(OFF[r],OFF[r]+CNT[r]).map(m=>card(m,ctl(m))).join('')).join('')},
+live(){return`<h2>Live Scores</h2>`+(live()||'<div class="card">No live matches right now. Scores update here automatically.</div>')},
+stats(){const st=tstat(),L=Object.values(st).sort((a,b)=>b.w-a.w||b.gw-a.gw||(b.pf-b.pa)-(a.pf-a.pa));return`<h2>Points &amp; Stats</h2><div class="card"><b>Matches played: ${done()} of 31</b></div><div class="card sx"><table><tr><th>Team</th><th>P</th><th>W</th><th>GW</th><th>PF</th><th>PA</th><th>Win%</th><th>Status</th></tr>${L.map(x=>`<tr><td>${E(tn(x.id))}</td><td>${x.p}</td><td>${x.w}</td><td>${x.gw}</td><td>${x.pf}</td><td>${x.pa}</td><td>${x.p?Math.round(x.w/x.p*100):0}%</td><td>${tag(x.st)}</td></tr>`).join('')}</table></div>`},
+br(){const nm=r=>r==4?'Final':RN[r];return`<h2>Bracket</h2><small>Tap a team to follow its journey.</small><div class="sx card"><div class="br">${CNT.map((c,r)=>`<div class="bc"><h4>${nm(r)}</h4>${S.M.slice(OFF[r],OFF[r]+c).map(m=>`<div class="bm">${[[m.a,0],[m.b,1]].map(([id,s])=>`<div class="${m.w&&m.w==id?'w':''} ${hl&&hl==id?'h':''}" onclick="${id?`A.hl(${id})`:''}"><span>${E(tn(id))}</span><b>${m.status=='done'?wins(m)[s]:''}</b></div>`).join('')}</div>`).join('')}</div>`).join('')}<div class="bc"><h4>Champion</h4><div class="bm"><div class="${champ()?'w':''}">${champ()?'🏆 '+E(tn(champ())):'TBD'}</div></div></div></div></div>`},
+res(){const d=S.M.filter(m=>m.status=='done').sort((a,b)=>b.id-a.id);return`<h2>Results</h2>`+(d.map(m=>card(m)).join('')||'<div class="card">No completed matches yet.</div>')},
+adm(){if(!adm)return`<h2>Admin</h2><div class="card">Admin tools are for the tournament owner and editors. Open this page signed in to claude.ai with an account that can edit it.</div>`;const a=n=>`<label>${n}</label>`;
+return`<h2>Admin Dashboard</h2>${demo?'<div class="card">Showing sample data. Any change below saves it to the database.</div>':''}<div class="card"><h3>Tournament info</h3><div class="row"><input value="${E(S.name)}" onchange="A.info('name',this.value)"><input value="${E(S.venue)}" onchange="A.info('venue',this.value)"><input value="${E(S.date)}" onchange="A.info('date',this.value)"></div><h3>Scoring rules</h3><div class="row">Best of <input type="number" style="width:60px" value="${S.rules.best}" onchange="A.rule('best',this.value)"> Points <input type="number" style="width:60px" value="${S.rules.pts}" onchange="A.rule('pts',this.value)"> Cap <input type="number" style="width:60px" value="${S.rules.cap}" onchange="A.rule('cap',this.value)"></div><div class="row"><button class="b" onclick="A.shuffle()">🎲 Random draw</button><button class="b g" onclick="A.exp()">Download backup</button><button class="b g" onclick="A.go('fix')">Open fixtures to score matches</button></div><small>Manual draw: in Fixtures, open an upcoming Round 1 match and pick teams.</small></div>
+<div class="card"><h3>Announcement</h3><div class="row"><input id="an" placeholder="Write announcement" style="flex:1"><button class="b" onclick="A.post()">Publish</button></div></div>
+<div class="card"><h3>Edit teams</h3>${S.teams.map(t=>`<div class="row"><b>${t.id}</b><input value="${E(t.name)}" onchange="A.tm(${t.id},'name',this.value)"><input value="${E(t.p1)}" onchange="A.tm(${t.id},'p1',this.value)"><input value="${E(t.p2)}" onchange="A.tm(${t.id},'p2',this.value)"></div>`).join('')}</div>
+<div class="card"><h3>Audit history</h3>${S.audit.slice(0,40).map(x=>`<small>${new Date(x.t).toLocaleString()} · ${E(x.x)}</small><br>`).join('')||'None yet.'}</div>`}};
+function tl(st,k){return`<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(230px,1fr))">`+S.teams.filter(t=>!k||(t.name+t.p1+t.p2).toLowerCase().includes(k)).map(t=>`<div class="card"><small>Team #${t.id}</small><br><b>${E(t.name)}</b><br>${E(t.p1)} &amp; ${E(t.p2)}<br>${tag(st[t.id].st)}</div>`).join('')+'</div>'}
+function live(){const L=S.M.filter(m=>m.status=='live');return L.map(m=>card(m,ctl(m))).join('')}
+function drawKeep(){const e=document.getElementById('tl');if(e)e.innerHTML=tl(tstat(),q.toLowerCase())}
+function draw(){if(!S)return;document.getElementById('ttl').textContent=S.name;document.getElementById('sub').textContent=S.venue+' · '+S.date;
+document.getElementById('nav').innerHTML=TABS.map(([k,l])=>`<button class="${v==k?'on':''}" onclick="A.go('${k}')">${l}${k=='live'&&S.M.some(m=>m.status=='live')?' 🔴':''}</button>`).join('');
+const f=document.activeElement;if(f&&f.tagName=='INPUT'&&f.id!='q'&&f.id!='an'&&v=='adm'&&false)return;
+document.getElementById('app').innerHTML=V[v]();
+document.getElementById('ov').innerHTML=cf==null?'':`<div class="modal"><div class="card"><b>Confirm final result?</b><p>${E(tn(M(cf).a))} vs ${E(tn(M(cf).b))}<br>Winner: <b>${E(tn(dec(M(cf))?M(cf).b:M(cf).a))}</b> (${M(cf).g.map(g=>g.join('-')).join(', ')})<br>The winner advances to the next round.</p><button class="b" onclick="A.ok()">Yes, confirm</button><button class="b g" onclick="A.no()">Cancel</button></div></div>`}
+function load(snap){if(snap.exists){try{S=JSON.parse(snap.data().json);demo=false}catch(e){}}else if(!S){S=sample();demo=true}draw()}
+(async()=>{S=sample();draw();
+try{const u=await claude.use('user');adm=u?(await u.canEdit()):false}catch(e){}
+try{db=await claude.use('db')}catch(e){}
+if(db){ref=db.doc('tournament/main');ref.onSnapshot(load,()=>{})}draw()})();
+</script></body></html>
